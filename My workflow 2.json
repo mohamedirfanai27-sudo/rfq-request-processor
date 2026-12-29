@@ -1,0 +1,200 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "079d5794-23c0-4e38-8f4d-aa96ac1663ac",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "937c38f0-d247-41ab-a952-60123107e70a",
+              "name": "request_text",
+              "value": "Need 5 Dell laptops",
+              "type": "string"
+            },
+            {
+              "id": "057a893b-a4f8-45a0-abae-242abcae122d",
+              "name": "product",
+              "value": "Dell laptop",
+              "type": "string"
+            },
+            {
+              "id": "97c78f4b-3a2b-4b0c-a075-f182e7b2b835",
+              "name": "quantity",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c5785c35-07bf-4e3c-a685-cf3da6c74205",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7be64f70-a706-491f-bf8c-face6c35e477",
+              "leftValue": "={{ $json.quantity }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "310856a8-3eb6-4d17-a48d-eb113093c2ce",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a9314471-c9d9-4e32-bbc1-2e61ef611c7c",
+              "name": "status",
+              "value": "pending_review",
+              "type": "string"
+            },
+            {
+              "id": "cfba4432-ae1c-4a7b-b994-008f367c0e14",
+              "name": "message",
+              "value": "Quantity accepted. Verify product and supplier details.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "65129586-e9fc-44e5-ace4-1b7f72bdd3a5",
+      "name": "Quantity Accepted"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d17a4794-46bc-46cd-9e09-6776842cc264",
+              "name": "status",
+              "value": "invalid",
+              "type": "string"
+            },
+            {
+              "id": "0440731b-251b-4c46-90f7-4240c14e6508",
+              "name": "message",
+              "value": "Please provide a quantity greater than zero.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "924356f8-4638-4eb9-a676-2cacb8da9758",
+      "name": "Invalid Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Quantity Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "726e2891-d8a3-4944-96c2-d3dd84582888",
+  "meta": {
+    "instanceId": "0bf1303057e4ea2f4a9db911626a3a83f19bf2839dd1f6c27722626b2ec97fdd"
+  },
+  "nodeGroups": [],
+  "id": "KKrewqEXvNh1WNKR",
+  "tags": []
+}
